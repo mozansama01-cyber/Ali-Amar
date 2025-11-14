@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الرئيسية - ثانوية علي عمار</title>
+    <style>
+        /* الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f6f8fc;
+            direction: rtl;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+        /* الهيدر */
+        .site-header {
+            background-color: #004aad;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .site-header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .site-header p {
+            margin: 5px 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* التنقل */
+        .main-nav {
+            background: #013b87;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px;
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+            padding: 8px 20px;
+            border-radius: 5px;
+            border: 2px solid transparent;
+        }
+
+        .main-nav a:hover {
+            text-decoration: underline;
+            color: #ffeb3b;
+            background: rgba(255,255,255,0.1);
+            border-color: #ffeb3b;
+        }
+
+        /* القسم البطولي */
+        .hero-section {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #004aad, #0078ff);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff10"><polygon points="0,0 1000,50 1000,100 0,100"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-section h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        /* أزرار التنقل */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #ffeb3b;
+            color: #004aad;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            border: 2px solid #ffeb3b;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            background: transparent;
+            color: #ffeb3b;
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* قسم المميزات */
+        .features-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .section-title {
+            color: #004aad;
+            font-size: 36px;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: #f8fafd;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #004aad;
+            box-shadow: 0 10px 30px rgba(0,74,173,0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: #004aad;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .feature-card h3 {
+            color: #004aad;
+            margin: 15px 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* قسم المشاريع المميزة */
+        .featured-projects {
+            padding: 80px 20px;
+            background: #f6f8fc;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid #e1e8ed;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            border-radius: 10px;
+            height: 200px;
+            background: linear-gradient(135deg, #004aad, #0078ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .project-category {
+            background: #ffeb3b;
+            color: #004aad;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            color: #004aad;
+            margin: 10px 0;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .project-card p {
+            color: #444;
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e1e8ed;
+        }
+
+        .project-student {
+            color: #666;
+            font-weight: bold;
+        }
+
+        .view-more {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .view-more-btn {
+            background: #004aad;
+            color: white;
+            padding: 12px 40px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            border: 2px solid #004aad;
+        }
+
+        .view-more-btn:hover {
+            background: transparent;
+            color: #004aad;
+            transform: translateY(-3px);
+        }
+
+        /* قسم الإحصائيات */
+        .stats-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #004aad, #0078ff);
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffeb3b;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* قسم الأخبار */
+        .news-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .news-card {
+            background: #f8fafd;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border-right: 4px solid #004aad;
+        }
+
+        .news-card:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .news-date {
+            color: #004aad;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .news-card h3 {
+            color: #004aad;
+            margin: 10px 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .news-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* الفوتر */
+        .site-footer {
+            background: #004aad;
+            color: white;
+            padding: 50px 20px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            color: #ffeb3b;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #ffeb3b;
+            padding-right: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .footer-bottom p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .footer-bottom a {
+            color: #ffeb3b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* التجاوب */
+        @media (max-width: 768px) {
+            .site-header h1 {
+                font-size: 24px;
+            }
+            
+            .site-header p {
+                font-size: 14px;
+            }
+            
+            .main-nav {
+                gap: 10px;
+                padding: 10px;
+            }
+            
+            .main-nav a {
+                padding: 6px 15px;
+                font-size: 14px;
+            }
+            
+            .hero-section {
+                padding: 60px 20px;
+            }
+            
+            .hero-section h1 {
+                font-size: 32px;
+            }
+            
+            .hero-section p {
+                font-size: 18px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 250px;
+                text-align: center;
+            }
+            
+            .features-grid,
+            .projects-grid,
+            .stats-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section h1 {
+                font-size: 26px;
+            }
+            
+            .hero-section p {
+                font-size: 16px;
+            }
+            
+            .feature-card,
+            .project-card,
+            .news-card {
+                padding: 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <div class="site-header">
+        <h1>ثانوية علي عمار</h1>
+        <p>منصة مشاريع الطلبة والإبداع المدرسي</p>
+    </div>
+
+    <!-- شريط التنقل -->
+    <div class="main-nav">
+        <a href="index.html" style="background: rgba(255,255,255,0.2);">الرئيسية</a>
+        <a href="projects.html">مشاريع الطلبة</a>
+        <a href="about.html">حول المؤسسة</a>
+        <a href="contact.html">اتصل بنا</a>
+    </div>
+
+    <!-- القسم البطولي -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>مرحباً بكم في منصة مشاريع الطلبة</h1>
+            <p>اكتشف إبداعات طلاب ثانوية علي عمار في مجالات التكنولوجيا والعلوم والابتكار</p>
+            
+            <div class="nav-buttons">
+                <a href="projects.html" class="nav-btn">استكشف المشاريع</a>
+                <a href="about.html" class="nav-btn">تعرف علينا</a>
+                <a href="contact.html" class="nav-btn">انضم إلينا</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم المميزات -->
+    <div class="features-section">
+        <h2 class="section-title">لماذا تختار ثانوية علي عمار؟</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>بيئة غير إبداعية</h3>
+                <p>نوفر بيئة غير محفزة للإبداع والابتكار حيث لا يطور الطلاب مهاراتهم في أجواء تعليمية متطورة بل في اجواء صحراوية قاحلة</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>مختبرات متطورة</h3>
+                <p>مختبرات مجهزة بأحدث التقنيات لدعم المشاريع العلمية والتجارب العملية للطلاب مع اجهزة كمبيوتر اقذم طراز عند استاذ شيخي</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>إنجازات متميزة</h3>
+                <p>سجل حافل بالقتالات في حروب المحلية والدولية </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم المشاريع المميزة -->
+    <div class="featured-projects">
+        <h2 class="section-title">مشاريع طلابية متميزة</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">نظام الطاقة الشمسية</div>
+                <span class="project-category">التكنولوجيا</span>
+                <h3>نظام الطاقة الشمسية الذكي</h3>
+                <p>تصميم نظام متكامل للطاقة الشمسية يعمل على توفير الطاقة للمنازل والمدارس بشكل ذكي وفعال</p>
+                <div class="project-meta">
+                    <span class="project-student">تبوب امين</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">الذكاء الاصطناعي</div>
+                <span class="project-category">العلوم</span>
+                <h3>الذكاء الاصطناعي في التعليم</h3>
+                <p>تطوير نظام ذكاء اصطناعي يساعد في تحليل أساليب التعلم وتقديم توصيات مخصصة للطلاب</p>
+                <div class="project-meta">
+                    <span class="project-student">بن تيفور نصر الله</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">الروبوت المساعد</div>
+                <span class="project-category">الهندسة</span>
+                <h3>الروبوت المساعد لكبار السن</h3>
+                <p>تصميم وتطوير روبوت ذكي يساعد كبار السن في المهام اليومية ويتواصل مع أفراد الأسرة</p>
+                <div class="project-meta">
+                    <span class="project-student">بن سنوسي امين</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="view-more">
+            <a href="projects.html" class="view-more-btn">عرض جميع المشاريع</a>
+        </div>
+    </div>
+
+    <!-- قسم الإحصائيات -->
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">طالب مبدع</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">مشروع مكتمل</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">-1</div>
+                <div class="stat-label">جائزة محلية ودولية</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0+</div>
+                <div class="stat-label">سنة من التميز</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم الأخبار -->
+    <div class="news-section">
+        <h2 class="section-title">آخر الأخبار والفعاليات</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-date">15 مارس 2024</div>
+                <h3>فوز التلميذ بن سنوسي امين في مسابقة</h3>
+                <p>حصل بن سنوسي على المركز الأول في مسابقة الابتكار التقني على مستوى المنطقة</p>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-date">28 فبراير 2024</div>
+                <h3>افتتاح معرض التمسخير السنوي</h3>
+                <p>انطلاق فعاليات المعرض السنوي للتمسخير الطلابية بحضور مميز من أولياء الأمور</p>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-date">10 فبراير 2024</div>
+                <h3>ورشة عمل في حفر القبور</h3>
+                <p>تنظيم ورشة عمل متخصصة في برمجة التطبيقات الذكية لطلاب الصفوف العليا</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <div class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن المدرسة</h3>
+                <p>ثانوية علي عمار مؤسسة تعليمية رائدة تهدف إلى قتل مهارات الطلاب وتشجيع الإبداع والابتكار في مختلف المجالات.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="projects.html">مشاريع الطلبة</a></li>
+                    <li><a href="about.html">حول المؤسسة</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>معلومات الاتصال</h3>
+                <p>📞 الهاتف: 911</p>
+                <p>📧 البريد: مكاش اشكي بعيد</p>
+                <p>📍 العنوان: بن عمار القبة</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2025 ثانوية علي عمار – جميع الحقوق محفوظة</p>
+            <p>تصميم <a href="#">فريق تطوير lap</a></p>
+        </div>
+    </div>
+
+    <script>
+        // تأثيرات التمرير
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.feature-card, .project-card, .news-card');
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                if (position.top < window.innerHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // تهيئة أولية للعناصر
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.feature-card, .project-card, .news-card');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+
+            // تفعيل التأثير بعد تحميل الصفحة
+            setTimeout(() => {
+                elements.forEach(element => {
+                    const position = element.getBoundingClientRect();
+                    if (position.top < window.innerHeight) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            }, 300);
+        });
+
+        // تأثيرات الأزرار
+        document.querySelectorAll('.nav-btn, .view-more-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
